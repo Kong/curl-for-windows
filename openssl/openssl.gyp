@@ -1,7 +1,7 @@
 {
   'variables': {
-    'clang%': 0,
     'gas_version%': '0.0',
+    'clang%': 0,
     'nasm_version%': '0.0',
     'openssl-cli': '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)openssl-cli<(EXECUTABLE_SUFFIX)',
     'conditions': [

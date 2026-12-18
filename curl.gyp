@@ -264,6 +264,11 @@
                 '-lwldap32.lib',
                 '-ladvapi32.lib',
                 '-lnormaliz.lib',
+                # curl 8.24: BCryptGenRandom (winapi.c), if_nametoindex (peer.c),
+                # InitSecurityInterfaceW (curl_sspi.c)
+                '-lbcrypt.lib',
+                '-liphlpapi.lib',
+                '-lsecur32.lib',
               ],
             },
           }

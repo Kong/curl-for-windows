@@ -10,10 +10,10 @@
 #define HistogramType FN(Histogram)
 
 double FN(BrotliPopulationCost)(const HistogramType* histogram) {
-  static const double kOneSymbolHistogramCost = 12;
-  static const double kTwoSymbolHistogramCost = 20;
-  static const double kThreeSymbolHistogramCost = 28;
-  static const double kFourSymbolHistogramCost = 37;
+  const double kOneSymbolHistogramCost = 12;
+  const double kTwoSymbolHistogramCost = 20;
+  const double kThreeSymbolHistogramCost = 28;
+  const double kFourSymbolHistogramCost = 37;
   const size_t data_size = FN(HistogramDataSize)();
   int count = 0;
   size_t s[5];
@@ -119,7 +119,7 @@ double FN(BrotliPopulationCost)(const HistogramType* histogram) {
     /* Add the estimated encoding cost of the code length code histogram. */
     bits += (double)(18 + 2 * max_depth);
     /* Add the entropy of the code length code histogram. */
-    bits += BitsEntropy(depth_histo, BROTLI_CODE_LENGTH_CODES);
+    bits += BrotliBitsEntropy(depth_histo, BROTLI_CODE_LENGTH_CODES);
   }
   return bits;
 }

@@ -117,4 +117,4 @@
 #  endif
 #endif
 
-#endif /* HEADER_CURL_CONFIG_WIN32_H */
+#endif /* HEADER_CURL_CONFIG_H */

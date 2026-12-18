@@ -15,7 +15,7 @@ import re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 
-def read_var(text, name):
+def read_tokens(text, name):
     """Return the space-separated tokens of a Makefile variable assignment."""
     m = re.search(r"^%s\s*=\s*(.*?)(?<!\\)$" % re.escape(name), text, re.M | re.S)
     if not m:
@@ -25,7 +25,19 @@ def read_var(text, name):
     out = []
     for line in re.split(r"\\\n", body):
         out.extend(line.split())
-    return [tok for tok in out if tok.endswith(".c")]
+    return out
+
+
+def read_var(text, name):
+    """Like read_tokens, but recursively expands $(VAR) references and keeps .c files."""
+    result = []
+    for tok in read_tokens(text, name):
+        ref = re.fullmatch(r"\$\(([A-Za-z0-9_]+)\)", tok)
+        if ref:
+            result.extend(read_var(text, ref.group(1)))
+        elif tok.endswith(".c"):
+            result.append(tok)
+    return result
 
 
 def bracket_match(text, start):

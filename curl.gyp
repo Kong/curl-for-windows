@@ -298,10 +298,11 @@
 	  ],
 	  'include_dirs': [
       '.',
+      'build',
       'curl/lib',
       'curl/src',
 	  ],
-	  'defines': [],
+	  'defines': ['HAVE_CONFIG_H'],
 	  'sources': [
         'curl/lib/curlx/base64.c',
         'curl/lib/curlx/basename.c',
@@ -360,6 +361,7 @@
         'curl/src/tool_writeout_json.c',
         'curl/src/tool_xattr.c',
         'curl/src/var.c',
+        'curl/src/toolx/tool_time.c',
       ],
 	},
     {

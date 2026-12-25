@@ -54,6 +54,7 @@ Here is a list of supported architectures for use of ASM in OpenSSL.
   | linux     | ppc64(*1)  | linux-ppc64le        | o   |
   | linux     | s390       | linux32-s390x        | o   |
   | linux     | s390x      | linux64-s390x        | o   |
+  | linux     | riscv64    | linux64-riscv64      | -   |
   | mac       | ia32       | darwin-i386-cc       | -   |
   | mac       | x64        | darwin64-x86-cc      | o   |
   | win       | ia32       | VC-WIN32             | -   |
@@ -90,21 +91,26 @@ Please refer to [maintaining-openssl](../../doc/contributing/maintaining/maintai
 
 ### Synced from Node.js
 
-This directory is a copy of `nodejs/node` `deps/openssl` at `v22.23.4`
-(OpenSSL 3.5.9), with these adaptations for this repository:
+This directory is a copy of `nodejs/node` `deps/openssl` at `v24.24.0`
+(OpenSSL 3.5.10), with these adaptations for this repository:
 
 - `openssl.gyp`: `PRODUCT_DIR` instead of `PRODUCT_DIR_ABS_CSTR`
 - `openssl.gyp`, `openssl-cli.gypi`: `enable_lto` conditions dropped, this build has no LTO
 - `openssl.gyp`: `clang%` defaults to 0, `configure.py` does not detect the toolchain
+- `openssl.gyp`: `node_shared_*` dependencies dropped, this build does not define them
+- `openssl.gyp`: `llvm_version%` removed, OpenSSL 3.5 gyp files no longer reference it
+- `openssl.gyp`: `OPENSSL_NO_BROTLI`, `OPENSSL_NO_ZLIB`, and `OPENSSL_NO_ZSTD` are
+  defined because this repository does not vendor those compression libraries into
+  OpenSSL; curl links its own copies
 
-`OPENSSL_TLS_SECURITY_LEVEL=1` from the Node.js files is kept on purpose: OpenSSL
-3.0 defaulted to security level 1, 3.5 defaults to 2, and the shipped client
-behaviour must not change.
+`OPENSSL_TLS_SECURITY_LEVEL=1` is a local adaptation (present in the previous tree,
+not from Node.js): OpenSSL 3.0 defaulted to security level 1, 3.5 defaults to 2, and
+the shipped client behaviour must not change.
 
 To review or redo the sync, compare this directory with the pinned Node.js tree:
 
 ```console
-$ git clone --depth 1 --branch v22.23.4 --filter=blob:none --sparse https://github.com/nodejs/node
+$ git clone --depth 1 --branch v24.24.0 --filter=blob:none --sparse https://github.com/nodejs/node
 $ cd node && git sparse-checkout set deps/openssl
-$ diff -r deps/openssl ../curl-for-windows/openssl
+$ diff -rd deps/openssl ../curl-for-windows/openssl
 ```

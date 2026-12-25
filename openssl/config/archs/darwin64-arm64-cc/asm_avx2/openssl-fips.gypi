@@ -355,6 +355,9 @@
       'NDEBUG',
       'L_ENDIAN',
       'OPENSSL_BUILDING_OPENSSL',
+      'BROTLI',
+      'ZLIB',
+      'ZSTD',
       'BSAES_ASM',
       'ECP_NISTZ256_ASM',
       'ECP_SM2P256_ASM',
@@ -365,9 +368,7 @@
       'SHA1_ASM',
       'SHA256_ASM',
       'SHA512_ASM',
-      'SM4_ASM',
       'VPAES_ASM',
-      'VPSM4_ASM',
       'FIPS_MODULE',
     ],
     'openssl_cflags_darwin64-arm64-cc': [
@@ -377,7 +378,7 @@
       '-O3 -Wall',
     ],
     'openssl_ex_libs_darwin64-arm64-cc': [
-      '',
+      '-lm',
     ],
     'linker_script': ''
   },

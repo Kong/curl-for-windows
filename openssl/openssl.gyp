@@ -1,7 +1,7 @@
 {
   'variables': {
-    'clang%': 0,
     'gas_version%': '0.0',
+    'clang%': 0,
     'nasm_version%': '0.0',
     'openssl-cli': '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)openssl-cli<(EXECUTABLE_SUFFIX)',
     'conditions': [
@@ -25,6 +25,11 @@
         # the real driver but that poses a security liability when an attacker
         # is able to create a malicious DLL in one of the default search paths.
         'OPENSSL_NO_HW',
+        # curl-for-windows does not link brotli/zlib/zstd into OpenSSL;
+        # TLS certificate compression (RFC 8879) is not used by libcurl.
+        'OPENSSL_NO_BROTLI',
+        'OPENSSL_NO_ZLIB',
+        'OPENSSL_NO_ZSTD',
         'OPENSSL_API_COMPAT=0x10100001L',
         'OPENSSL_TLS_SECURITY_LEVEL=1',
         'STATIC_LEGACY',
@@ -62,6 +67,9 @@
       'includes': ['./openssl_common.gypi'],
       'include_dirs+': ['openssl/apps/include'],
       'defines': [
+        'OPENSSL_NO_BROTLI',
+        'OPENSSL_NO_ZLIB',
+        'OPENSSL_NO_ZSTD',
         'OPENSSL_API_COMPAT=0x10100001L',
         'OPENSSL_TLS_SECURITY_LEVEL=1',
         #'OPENSSL_NO_DEPRECATED',
